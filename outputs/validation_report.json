@@ -1,0 +1,120 @@
+{
+  "units_returned_by_api": {
+    "air": {
+      "carbon_monoxide": "μg/m³",
+      "nitrogen_dioxide": "μg/m³",
+      "ozone": "μg/m³",
+      "pm10": "μg/m³",
+      "pm2_5": "μg/m³",
+      "sulphur_dioxide": "μg/m³",
+      "time": "iso8601",
+      "us_aqi": "USAQI"
+    },
+    "air_units_consistent_across_cities": true,
+    "weather": {
+      "precipitation": "mm",
+      "relative_humidity_2m": "%",
+      "temperature_2m": "°C",
+      "time": "iso8601",
+      "wind_speed_10m": "km/h"
+    },
+    "weather_units_consistent_across_cities": true
+  },
+  "air_quality_checks": {
+    "rows": 32760,
+    "cities": 15,
+    "hours_per_city": 2184,
+    "nulls": 0,
+    "duplicate_city_hour_rows": 0,
+    "values_out_of_range": 0,
+    "result": "passed"
+  },
+  "weather_checks": {
+    "rows": 32760,
+    "cities": 15,
+    "hours_per_city": 2184,
+    "nulls": 0,
+    "duplicate_city_hour_rows": 0,
+    "values_out_of_range": 0,
+    "result": "passed"
+  },
+  "pm25_greater_than_pm10_rows": 0,
+  "us_aqi_vs_pm25_validation": {
+    "strong_disagreement_definition": "|us_aqi - AQI implied by PM2.5| > 50 points",
+    "note": "us_aqi is the max over several pollutants, so it can legitimately sit ABOVE the PM2.5-only AQI (e.g. ozone- or PM10-driven hours). Being far BELOW it is the real red flag.",
+    "variants_tested": {
+      "epa_2012_hourly_pm25": {
+        "rows_compared": 32760,
+        "mean_abs_diff": 20.37,
+        "pct_within_10_points": 37.4,
+        "us_aqi_far_BELOW_pm25_aqi": 499,
+        "us_aqi_far_ABOVE_pm25_aqi": 1910,
+        "strong_disagreement_total": 2409
+      },
+      "epa_2012_24h_avg_pm25": {
+        "rows_compared": 32505,
+        "mean_abs_diff": 7.06,
+        "pct_within_10_points": 85.9,
+        "us_aqi_far_BELOW_pm25_aqi": 0,
+        "us_aqi_far_ABOVE_pm25_aqi": 809,
+        "strong_disagreement_total": 809
+      },
+      "epa_2024_hourly_pm25": {
+        "rows_compared": 32760,
+        "mean_abs_diff": 19.66,
+        "pct_within_10_points": 40.3,
+        "us_aqi_far_BELOW_pm25_aqi": 680,
+        "us_aqi_far_ABOVE_pm25_aqi": 1689,
+        "strong_disagreement_total": 2369
+      },
+      "epa_2024_24h_avg_pm25": {
+        "rows_compared": 32505,
+        "mean_abs_diff": 4.39,
+        "pct_within_10_points": 92.7,
+        "us_aqi_far_BELOW_pm25_aqi": 0,
+        "us_aqi_far_ABOVE_pm25_aqi": 770,
+        "strong_disagreement_total": 770
+      }
+    },
+    "best_matching_variant": "epa_2024_24h_avg_pm25",
+    "strong_disagreement_pct_of_rows": 2.37,
+    "spearman_us_aqi_vs_pm25_aqi": 0.9786,
+    "strong_disagreement_by_city": {
+      "Mumbai": 438,
+      "Delhi": 99,
+      "Chennai": 92,
+      "Chandigarh": 89,
+      "Kolkata": 24,
+      "Jaipur": 9,
+      "Ahmedabad": 8,
+      "Patna": 7,
+      "Hyderabad": 4
+    }
+  },
+  "kanpur_vs_lucknow_check": {
+    "Kanpur_air_grid_cell": [
+      26.400002,
+      80.30002
+    ],
+    "Lucknow_air_grid_cell": [
+      26.800003,
+      80.899994
+    ],
+    "same_grid_cell": false,
+    "pm2_5_pearson_corr": 0.949,
+    "pm2_5_mean_abs_diff": 9.36,
+    "pct_hours_identical_pm2_5": 1.0,
+    "distinct": true
+  },
+  "cities_sharing_a_grid_cell": {
+    "air": [],
+    "weather": []
+  },
+  "output_row_counts": {
+    "dim_city": 15,
+    "aqi_categories": 6,
+    "air_quality_hourly": 32760,
+    "weather_hourly": 32760,
+    "aqi_disagreement_rows": 770
+  }
+}
